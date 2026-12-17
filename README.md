@@ -1,220 +1,125 @@
-# 👋 Hi, I'm Srivatsav Saravanan
+# Hi, I'm Srivatsav Saravanan
 
-### AI Engineer focused on production AI agents, integrations, and reliable AI systems.
+### AI Engineer in Norway building reliable, verifiable AI systems
 
-I build software that brings **AI into real-world workflows** — connecting models with APIs, tools, business logic, and existing systems to automate complex tasks and support better decisions.
+I build AI that has to prove itself: **RAG with citations checked against the
+source, agents that act behind approval gates, and evaluations that can fail
+the build.** Anyone can wire up an LLM. My work is about what happens after
+that — grounding, permissions, failure handling, and measurement.
 
-My engineering background spans **AI, backend development, machine learning, and cloud infrastructure**, with a focus on taking ideas from early prototypes to well-structured, tested, and deployable systems.
+**Proof, not adjectives:**
 
-> **I’m interested in the engineering behind useful AI and building systems that work reliably in the real world.**
+- **4+ years** of production software engineering — at Orion Innovation I
+  built public-facing Tennis Australia features (profile registration,
+  tournaments, search, MyTennis) for a platform serving **300,000+ players**,
+  led production deployments, helped grow customers by **35%** after a full UI
+  redesign, and supported a data-centre migration that cut operational costs
+  by **25%**
+- **MSc Data Science**, Norwegian University of Life Sciences (NMBU)
+- At Agela AS I build **LLM / AI-agent / MCP delivery pipelines** (Claude
+  agents with Figma and Jira) that compressed work from **weekly cycles to
+  hours**, and redesigned the public face of
+  [bravoTolk.no](https://bravotolk.no) and [agela.no](https://agela.no)
+- Flagship project below: a Norwegian employment-law copilot whose citations
+  are verified verbatim against Lovdata, with **47 automated tests** and a
+  **41-question bilingual evaluation suite**
 
----
+📍 Based in Asker / Oslo, Norway · Open to AI Engineer roles in **Norway,
+Denmark, Sweden** and wider Europe (English-speaking teams)
+🔗 [LinkedIn](https://www.linkedin.com/in/srivatsav-s/)
 
-## 🤖 What I'm Building
-
-### AI Agents & Automation
-
-Building systems that can handle multi-step tasks, work with external tools, retrieve information, and execute structured workflows.
-
-**Focus:**
-
-`AI Agents` · `Tool Calling` · `Workflow Automation` · `RAG` · `Structured Outputs` · `Task Orchestration`
-
-### 🔌 AI Integrations
-
-Connecting AI systems with the software and services they need to perform useful work.
-
-**Working with:**
-
-`REST APIs` · `Databases` · `External Services` · `Backend Services` · `Business Workflows`
-
-### 🛡️ Reliable AI Systems
-
-Interested in the engineering practices required to move AI applications beyond prototypes and into dependable software.
-
-**Focus:**
-
-`Validation` · `Guardrails` · `Retries` · `Timeouts` · `State Management` · `Approvals` · `Error Handling`
-
-### 📊 Evaluation & Observability
-
-Building AI systems that can be measured, understood, debugged, and continuously improved.
-
-**Focus:**
-
-`Evaluation` · `Tracing` · `Metrics` · `Latency` · `Cost` · `Failure Analysis` · `Monitoring`
+`Python` · `FastAPI` · `LLMs` · `RAG` · `AI Agents` · `MCP` · `Tool Calling`
+· `SQL / PostgreSQL` · `AWS` · `Docker` · `GitHub Actions` · `React /
+TypeScript`
 
 ---
 
-## 🚀 Selected Projects
+## Selected projects
 
-### ⚖️ [Regelverk Copilot](https://github.com/Srivatsav1298/Regelverk-Copilot)
+### ⚖️ [Regelverk-Copilot](https://github.com/Srivatsav1298/Regelverk-Copilot) — AI you can check against the law
 
-**Production-oriented AI system for Norwegian employment-law decision support.**
+Norwegian employment-law decision support where **every citation is verified
+against the official Lovdata text** — zero fabricated references by design.
+Deterministic calculators handle notice periods, holiday pay and overtime, so
+the model never estimates what arithmetic can prove.
 
-Regelverk Copilot helps users work through employment-related questions using retrieved legal sources, structured workflows, verified citations, and explicit safety checks.
+- Hybrid retrieval (SQLite FTS5 BM25 + Cohere embeddings, rank fusion),
+  cross-lingual Norwegian/English queries
+- Citation verification, deterministic safety checks, graceful provider failure
+- **47 pytest tests · 41 bilingual eval questions · CI source-freshness gate**
+- 🔗 [Live demo](https://regelverk-copilot.onrender.com)
+- `Python` · `FastAPI` · `React` · `TypeScript` · `Cohere` · `Ollama / OpenRouter` · `Docker`
 
-The system is designed around **grounded answers and reliable execution**, rather than treating AI generation as the entire application.
+### 🛰️ [atlas](https://github.com/Srivatsav1298/atlas) — permission-aware internal AI platform
 
-🔗 **[Live Demo](https://regelverk-copilot.onrender.com)**
+A prototype enterprise AI platform where **access control lives in SQL, not in
+the prompt**: Keycloak OIDC roles, per-team knowledge bases with the permission
+filter inside the query, MCP tools that act under the end user's own identity,
+and evals that specifically hunt for permission leaks.
 
-**Engineering focus:**
+- **0 permission leaks** across boundary and outsider eval cases; citation
+  validity 100% in the measured local-model run
+- Model gateway (Claude + local open-weight), per-team allowlists, audit log
+- Honest limitations section — what it does not solve, stated plainly
+- `Python` · `FastAPI` · `PostgreSQL / pgvector` · `Keycloak` · `MCP` · `Docker`
 
-- Retrieval-augmented generation
-- Grounded responses and source verification
-- AI tool orchestration
-- Structured model outputs
-- Cross-lingual retrieval
-- Evaluation-driven development
-- Citation verification
-- Deterministic safety checks
-- Graceful model failure
-- Rate limiting and input validation
-- Response caching
-- Production monitoring
-- Docker deployment
+### 🏠 [HomeOps-AI](https://github.com/Srivatsav1298/HomeOps-AI) — agents behind approval gates
 
-**Key results:**
+Multi-tenant property-operations platform: AI triages resident requests, but
+**no tool executes without human approval**, and every decision is auditable.
 
-- `15/15` in-scope evaluation questions passed when the model was available
-- `20-question` evaluation suite covering in-scope, rephrased, compound, and out-of-scope questions
-- Citations verified against retrieved source text
-- Graceful degradation during provider failures
-- Production protections for shared infrastructure
+- Provider-neutral AI gateway (OpenAI / Anthropic / Gemini), Langfuse tracing
+- Role-aware access, organisation isolation, deterministic triage evals
+- Terraform + AKS deployment artifacts, CI with real PostgreSQL round-trips
+- `Python` · `FastAPI` · `Next.js` · `PostgreSQL` · `Qdrant` · `Terraform`
 
-**Stack:**
+### 📊 [Financial_AI_ReAct_Agent](https://github.com/Srivatsav1298/Financial_AI_ReAct_Agent) — transparent agents over official data
 
-`Python` · `FastAPI` · `PostgreSQL` · `pgvector` · `Cohere` · `Gemma` · `OpenRouter` · `Docker` · `Render`
+Baseline vs ReAct agents answering Norwegian household-economics questions from
+**Statistics Norway (SSB)** data, with full reasoning traces so every answer can
+be audited.
 
----
+- Dual-agent comparison: speed vs transparency, measured not asserted
+- 20-question benchmark + 50-task robustness evaluation
+- `Python` · `LangChain` · `Flask` · `Ollama` · `SSB API` · `Docker`
 
-### 🤖 [financial-ai-agent](https://github.com/Srivatsav1298/financial-ai-agent)
+### 🦾 [Everyday-Bot](https://github.com/Srivatsav1298/Everyday-Bot) — local-first voice assistant
 
-**AI system for multi-step financial research and analysis.**
+A personal AI operating system: low-latency voice (Faster Whisper + Kokoro),
+four-tier memory, and a capability registry so the model never gets direct OS
+access.
 
-A Python-based system that combines model capabilities with financial APIs and structured tools to automate parts of the research and analysis process.
+- WebSocket realtime sync, modular service layer, glassmorphic React dashboard
+- `Python` · `FastAPI` · `React` · `TypeScript` · `SQLite` · `Docker`
 
-**Engineering focus:**
+### ♻️ [WasteWise-AI](https://github.com/Srivatsav1298/WasteWise-AI) — numbers with a trust state
 
-- Multi-step task orchestration
-- Tool and API integration
-- Structured outputs
-- External data access
-- Python backend architecture
-- Reliable workflow execution
+Food-waste intelligence built on one rule: **a number without a trust state is
+not a number you can act on.** The data-trust engine refuses to publish figures
+the pipeline cannot support.
 
-**Stack:**
-
-`Python` · `LangChain` · `FastAPI` · `LLMs` · `REST APIs`
-
----
-
-### 📄 [resume-analyzer-ai](https://github.com/Srivatsav1298/resume-analyzer-ai)
-
-**Application for automated resume analysis and structured information extraction.**
-
-Processes unstructured resume content and extracts relevant information using NLP techniques through a Python backend and web interface.
-
-**Engineering focus:**
-
-- Natural language processing
-- Information extraction
-- AI application development
-- Backend API development
-- Structured data extraction
-- End-to-end application development
-
-**Stack:**
-
-`Python` · `NLP` · `FastAPI` · `JavaScript`
+- dbt + DuckDB warehouse, Airflow orchestration, publish gate with lineage
+- 127 Python tests, browser and accessibility checks, blocked-gate proof
+- `Python` · `dbt` · `DuckDB` · `Airflow` · `SQL`
 
 ---
 
-### ⚡ [energy-demand-forecast](https://github.com/Srivatsav1298/energy-demand-forecast)
+## How I work
 
-**Machine learning platform for energy demand forecasting.**
+Understand the problem → design the workflow → build the core system → connect
+models, tools and APIs → handle failures and edge cases → **test and evaluate**
+→ deploy → observe and improve.
 
-A complete ML system covering feature engineering, predictive modeling, model serving, API development, and cloud deployment.
+The pattern across everything above: deterministic code where correctness
+matters, models where judgement matters, and measurement over vibes.
 
-**Engineering focus:**
+## Also here
 
-- Machine learning workflows
-- Predictive modeling
-- Model experimentation
-- Model serving
-- API development
-- Cloud deployment
-
-**Stack:**
-
-`Python` · `XGBoost` · `LSTM` · `FastAPI` · `AWS` · `Docker`
-
----
-
-### 🏗️ [price-aggregator-platform](https://github.com/Srivatsav1298/price-aggregator-platform)
-
-**Backend platform for real-time product price aggregation.**
-
-A Python backend that collects information from multiple sources, processes the results, and exposes them through an API and visualization layer.
-
-**Engineering focus:**
-
-- API design
-- Backend architecture
-- Database design
-- External service integration
-- Data processing
-
-**Stack:**
-
-`Python` · `FastAPI` · `PostgreSQL` · `Plotly`
-
----
-
-## 🛠️ Technical Stack
-
-### 🤖 AI & Machine Learning
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
-![Scikit Learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)
-
-`AI Agents` · `LLMs` · `RAG` · `Tool Calling` · `Machine Learning` · `Deep Learning` · `NLP` · `Model Evaluation`
-
-### ⚙️ Backend & APIs
-
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-
-`Python` · `FastAPI` · `REST APIs` · `Async Programming` · `PostgreSQL` · `Microservices`
-
-### ☁️ Cloud & Infrastructure
-
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-
-`AWS` · `Docker` · `CI/CD` · `GitHub Actions` · `Linux` · `Git`
-
----
-
-## 🧠 Engineering Approach
-
-I’m interested in the full lifecycle of an AI system — from understanding the problem to building, deploying, and improving the solution.
-
-```text
-Understand the problem
-        ↓
-Design the workflow
-        ↓
-Build the core system
-        ↓
-Connect models, tools & APIs
-        ↓
-Handle failures & edge cases
-        ↓
-Test and evaluate
-        ↓
-Deploy
-        ↓
-Observe and improve
+[PakkBevis](https://github.com/Srivatsav1298/PakkBevis) (verified 3D box
+packing, Norwegian/English) ·
+[UseFirst](https://github.com/Srivatsav1298/UseFirst) (privacy-first food
+inventory, EN/Norsk) ·
+[PayFlow](https://github.com/Srivatsav1298/PayFlow) (payment reconciliation,
+137 tests) ·
+[Grocery-Price-Platform](https://github.com/Srivatsav1298/Grocery-Price-Platform)
+(Norwegian grocery price comparison)
